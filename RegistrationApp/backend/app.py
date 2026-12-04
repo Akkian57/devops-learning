@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request
-import json
+import os
+from dotenv import load_dotenv
 
 app = Flask(__name__)
 
@@ -8,6 +9,11 @@ def user_register():
     data = request.json
     print("In Backend App ")
     print(data)
+
+    print("Playing with .env")
+    load_dotenv()
+    print(os.getenv("MONGO_URL"))
+    
     return "Success"
 
 if __name__ == '__main__':
