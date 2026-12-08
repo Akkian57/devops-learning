@@ -27,13 +27,13 @@ def register():
     '''
     
     response = requests.post(url, json=data)
-
+    print(response)
     if response.ok:
         #return jsonify(data)
         return render_template("success.html")
     else:
         return render_template("index.html", 
-                               error=error, 
+                               error="User Not Registerd", 
                                #fullname=request.form.get("fullname", ""), 
                                #email=request.form.get("user_email", "")
                                )
