@@ -21,7 +21,7 @@ def register():
     print(response)
     if response.ok:
         #return jsonify(data)
-        return redirect(url_for("success.html"), code=303)
+        return redirect(url_for("success"), code=303)
     else:
         return render_template("index.html", 
                                error="User Not Registerd", 
@@ -29,7 +29,9 @@ def register():
                                #email=request.form.get("user_email", "")
                                )
 
-
+@app.route("/success")
+def success():
+    return render_template('success.html')
 
 if __name__ == '__main__':
-    app.run(host="0.0.0.0", port=8000, debug=True) 
+    app.run(host="0.0.0.0", port=8000, debug=True)
