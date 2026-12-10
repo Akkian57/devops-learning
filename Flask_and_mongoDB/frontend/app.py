@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request, jsonify, redirect, url_for
 import json
 import requests
 
@@ -17,20 +17,11 @@ def register():
     error = None
     print (data)
 
-    '''
-    try:
-        response = requests.post(url, json=data)
-        print(response)
-    except Exception as e:
-        error = "Error! Data not submitted succesfully"
-        print("Error! Data not submitted succesfully", e)
-    '''
-    
     response = requests.post(url, json=data)
     print(response)
     if response.ok:
         #return jsonify(data)
-        return render_template("success.html")
+        return redirect(url_for("success.html"), code=303)
     else:
         return render_template("index.html", 
                                error="User Not Registerd", 
